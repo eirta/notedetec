@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數位時鐘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c30 0%, #2d5a47 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .clock-container {
+            width: 20%; /* 1/5 页面宽度 */
+            min-width: 280px;
+            background: rgba(25, 50, 40, 0.8);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid #3a6b54;
+            backdrop-filter: blur(10px);
+        }
+
+        .time-display {
+            color: #4ade80;
+            font-size: 3.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+
+        .date-display {
+            color: #86efac;
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .timezone-display {
+            color: #6ee7b7;
+            font-size: 1em;
+            text-align: center;
+            opacity: 0.9;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .separator {
+            color: #4ade80;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        @media (max-width: 1400px) {
+            .clock-container {
+                width: 25%;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .clock-container {
+                width: 35%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .clock-container {
+                width: 50%;
+            }
+
+            .time-display {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clock-container {
+                width: 85%;
+                min-width: unset;
+            }
+
+            .time-display {
+                font-size: 2em;
+            }
+
+            .date-display {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="time-display" id="time">00:00:00</div>
+        <div class="date-display" id="date">2024年01月01日</div>
+        <div class="timezone-display" id="timezone">時區資訊</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            // 更新時間（時：分：秒）
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').innerHTML =
+                `${hours}<span class="separator">:</span>${minutes}<span class="separator">:</span>${seconds}`;
+
+            // 更新日期（年、月、日）
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekday = weekdays[now.getDay()];
+            document.getElementById('date').textContent =
+                `${year}年${month}月${day}日 ${weekday}`;
+
+            // 更新時區
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const offset = -now.getTimezoneOffset();
+            const offsetHours = Math.floor(Math.abs(offset) / 60);
+            const offsetMinutes = Math.abs(offset) % 60;
+            const offsetSign = offset >= 0 ? '+' : '-';
+            const offsetString = `UTC${offsetSign}${String(offsetHours).padStart(2, '0')}:${String(offsetMinutes).padStart(2, '0')}`;
+            document.getElementById('timezone').textContent =
+                `${timezone} (${offsetString})`;
+        }
+
+        // 初始化並每秒更新
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
