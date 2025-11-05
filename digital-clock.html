@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數位時鐘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .clock-container {
+            width: 20%; /* 1/5 頁面寬 */
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid #2d5016;
+        }
+
+        .time-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .time {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #3d7a2e; /* 墨綠色 */
+            text-shadow: 0 0 20px rgba(61, 122, 46, 0.8),
+                         0 0 40px rgba(61, 122, 46, 0.4);
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+
+        .date-display {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid #2d5016;
+        }
+
+        .date {
+            font-size: 1.3em;
+            color: #4a9437; /* 較亮的墨綠色 */
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .timezone {
+            font-size: 1em;
+            color: #5fa848; /* 更亮的綠色 */
+            letter-spacing: 0.05em;
+        }
+
+        .separator {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0.3;
+            }
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .clock-container {
+                width: 90%;
+                min-width: 280px;
+            }
+
+            .time {
+                font-size: 2.5em;
+            }
+
+            .date {
+                font-size: 1.1em;
+            }
+
+            .timezone {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="time-display">
+            <div class="time" id="time">
+                <span id="hours">00</span><span class="separator">:</span><span id="minutes">00</span><span class="separator">:</span><span id="seconds">00</span>
+            </div>
+        </div>
+        <div class="date-display">
+            <div class="date" id="date">2025年01月01日</div>
+            <div class="timezone" id="timezone">UTC+8</div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            // 更新時間
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            // 更新日期
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+
+            document.getElementById('date').textContent = `${year}年${month}月${day}日`;
+
+            // 更新時區
+            const timezoneOffset = -now.getTimezoneOffset() / 60;
+            const timezoneString = `UTC${timezoneOffset >= 0 ? '+' : ''}${timezoneOffset}`;
+            document.getElementById('timezone').textContent = timezoneString;
+        }
+
+        // 初始化時鐘
+        updateClock();
+
+        // 每秒更新一次
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
